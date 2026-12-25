@@ -1,0 +1,7 @@
+[
+  {"id":"healthy","root_cause":"none","services":[],"symptoms":[],"activation":"normal requests","duration_max_seconds":120,"recovery":"none","safety":"localhost and bounded concurrency"},
+  {"id":"database","root_cause":"database_connectivity","services":["db","demo","gateway"],"symptoms":["failed DB probes","HTTP 503"],"activation":"stop only the Compose db container","duration_max_seconds":120,"recovery":"start db in finally","safety":"fixed Compose file and db service"},
+  {"id":"cpu","root_cause":"cpu_saturation","services":["demo"],"symptoms":["elevated demo CPU"],"activation":"bounded CPU lease","duration_max_seconds":120,"recovery":"lease expiry or healthy reset","safety":"one thread and one container CPU"},
+  {"id":"errors","root_cause":"application_failure","services":["demo","gateway"],"symptoms":["HTTP 500 and operation failures"],"activation":"bounded error lease","duration_max_seconds":120,"recovery":"lease expiry or healthy reset","safety":"affects demo requests only"},
+  {"id":"latency","root_cause":"latency","services":["demo","gateway"],"symptoms":["elevated p95 latency"],"activation":"700 ms delay lease","duration_max_seconds":120,"recovery":"lease expiry or healthy reset","safety":"bounded per-request latency"}
+]

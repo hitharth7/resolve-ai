@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc"><title id="title">Inside an investigation</title><desc id="desc">A manual request reads a telemetry snapshot and calculates threshold signals. The LangGraph decision node can call a diagnostic tool and reconsider new evidence. Finalization checks support before the API saves and returns the report.</desc>
+<rect x="0" y="0" width="1600" height="1080" rx="0" fill="#F6F9FC" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1600" height="94" rx="0" fill="#132B43" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="48" y="60" font-family="Arial, sans-serif" font-size="34" fill="#8DE4D4" font-weight="700" text-anchor="start">ResolveAI</text>
+<text x="240" y="60" font-family="Arial, sans-serif" font-size="34" fill="#FFFFFF" font-weight="700" text-anchor="start">Inside an investigation</text>
+<text x="1550" y="56" font-family="Arial, sans-serif" font-size="18" fill="#BED1E4" font-weight="700" text-anchor="end">ARCHITECTURE    /    02</text>
+<text x="50" y="144" font-family="Arial, sans-serif" font-size="18" fill="#215DAA" font-weight="700" text-anchor="start">FASTAPI    /    backend/app/main.py</text>
+<text x="1550" y="144" font-family="Courier New, monospace" font-size="20" fill="#215DAA" font-weight="700" text-anchor="end">POST /incidents/investigate</text>
+<rect x="50" y="170" width="440" height="155" rx="15" fill="#FFFFFF" stroke="#215DAA" stroke-width="2" stroke-dasharray="none"/>
+<rect x="71" y="191" width="10" height="10" rx="2" fill="#215DAA" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="92" y="203" font-family="Arial, sans-serif" font-size="18" fill="#215DAA" font-weight="700" text-anchor="start">01    /    DASHBOARD</text>
+<text x="70" y="242" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Request an investigation</text>
+<text x="70" y="275" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">The button selects the last 60 s.</text>
+<text x="70" y="302" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">The API accepts 10 to 300 s.</text>
+<rect x="580" y="170" width="440" height="155" rx="15" fill="#FFFFFF" stroke="#007567" stroke-width="2" stroke-dasharray="none"/>
+<rect x="601" y="191" width="10" height="10" rx="2" fill="#007567" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="622" y="203" font-family="Arial, sans-serif" font-size="18" fill="#007567" font-weight="700" text-anchor="start">02    /    read_window()</text>
+<text x="600" y="242" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Load a snapshot</text>
+<text x="600" y="275" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Read samples and events from store.</text>
+<text x="600" y="302" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Attach an earlier baseline if available.</text>
+<rect x="1110" y="170" width="440" height="155" rx="15" fill="#FFFFFF" stroke="#007567" stroke-width="2" stroke-dasharray="none"/>
+<rect x="1131" y="191" width="10" height="10" rx="2" fill="#007567" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1152" y="203" font-family="Arial, sans-serif" font-size="18" fill="#007567" font-weight="700" text-anchor="start">03    /    indicator()</text>
+<text x="1130" y="242" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Calculate alert signals</text>
+<text x="1130" y="275" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Group readings into 10 s windows.</text>
+<text x="1130" y="302" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Check thresholds on the last two.</text>
+<path d="M490 248 L578 248" stroke="#215DAA" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M578 248 l-13.0 -7.0 l-0.0 14.0 Z" stroke="#215DAA" stroke-width="1" fill="#215DAA" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1020 248 L1108 248" stroke="#007567" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1108 248 l-13.0 -7.0 l-0.0 14.0 Z" stroke="#007567" stroke-width="1" fill="#007567" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="50" y="398" width="1500" height="527" rx="22" fill="#F0ECFA" stroke="#CFC3E9" stroke-width="2" stroke-dasharray="none"/>
+<text x="80" y="442" font-family="Arial, sans-serif" font-size="19" fill="#6542A5" font-weight="700" text-anchor="start">LANGGRAPH    /    agent/graph.py</text>
+<path d="M1330 325 L1330 363 L804 363 L804 446 L375 446 L375 480" stroke="#6542A5" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M375 480 l6.999999999999999 -13.0 l-14.0 8.572527594031472e-16 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1065" y="351" font-family="Arial, sans-serif" font-size="19" fill="#6542A5" font-weight="700" text-anchor="middle">Alert + diagnostic tools</text>
+<rect x="80" y="482" width="590" height="159" rx="15" fill="#FFFFFF" stroke="#6542A5" stroke-width="2" stroke-dasharray="none"/>
+<rect x="101" y="503" width="10" height="10" rx="2" fill="#6542A5" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="122" y="515" font-family="Arial, sans-serif" font-size="18" fill="#6542A5" font-weight="700" text-anchor="start">NODE   /   decide</text>
+<text x="100" y="554" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Choose the next action</text>
+<text x="100" y="587" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Gemini or mock rules propose a tool or a cause.</text>
+<text x="100" y="614" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Python validates citations against recorded signals.</text>
+<rect x="930" y="482" width="590" height="159" rx="15" fill="#FFFFFF" stroke="#6542A5" stroke-width="2" stroke-dasharray="none"/>
+<rect x="951" y="503" width="10" height="10" rx="2" fill="#6542A5" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="972" y="515" font-family="Arial, sans-serif" font-size="18" fill="#6542A5" font-weight="700" text-anchor="start">NODE   /   tool     •     agent/tools.py</text>
+<text x="950" y="554" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Run a diagnostic</text>
+<text x="950" y="587" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Check the tool name, arguments and duplicates.</text>
+<text x="950" y="614" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Record evidence on success or log an error.</text>
+<path d="M670 540 L928 540" stroke="#6542A5" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M928 540 l-13.0 -7.0 l-0.0 14.0 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="800" y="525" font-family="Arial, sans-serif" font-size="19" fill="#6542A5" font-weight="700" text-anchor="middle">Tool call allowed</text>
+<path d="M930 587 L672 587" stroke="#6542A5" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M672 587 l13.0 6.999999999999998 l-1.7145055188062944e-15 -14.0 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="800" y="617" font-family="Arial, sans-serif" font-size="19" fill="#6542A5" font-weight="700" text-anchor="middle">Evidence + trace</text>
+<path d="M375 641 L375 742" stroke="#6542A5" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M375 742 l6.999999999999999 -13.0 l-14.0 8.572527594031472e-16 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="395" y="700" font-family="Arial, sans-serif" font-size="19" fill="#6542A5" font-weight="700" text-anchor="start">Conclusion or stop</text>
+<text x="930" y="683" font-family="Arial, sans-serif" font-size="17" fill="#536B82" font-weight="700" text-anchor="start">DEFAULT LIMITS</text>
+<text x="930" y="713" font-family="Arial, sans-serif" font-size="20" fill="#132B43" font-weight="700" text-anchor="start">5 tool calls  ·  8 requests  ·  30 seconds  ·  40,000 tokens</text>
+<rect x="80" y="744" width="590" height="153" rx="15" fill="#FFFFFF" stroke="#6542A5" stroke-width="2" stroke-dasharray="none"/>
+<rect x="101" y="765" width="10" height="10" rx="2" fill="#6542A5" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="122" y="777" font-family="Arial, sans-serif" font-size="18" fill="#6542A5" font-weight="700" text-anchor="start">NODE   /   finalize</text>
+<text x="100" y="816" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Check the proposed cause</text>
+<text x="100" y="849" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Require direct supporting evidence and no</text>
+<text x="100" y="876" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">recorded contradiction for that cause.</text>
+<rect x="930" y="744" width="590" height="153" rx="15" fill="#FFFFFF" stroke="#536B82" stroke-width="2" stroke-dasharray="none"/>
+<rect x="951" y="765" width="10" height="10" rx="2" fill="#536B82" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="972" y="777" font-family="Arial, sans-serif" font-size="18" fill="#536B82" font-weight="700" text-anchor="start">RESULT   /   HUMAN REVIEW</text>
+<text x="950" y="816" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Probable or inconclusive</text>
+<text x="950" y="849" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Include observations, evidence IDs, uncertainty</text>
+<text x="950" y="876" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">and a recommended next step.</text>
+<path d="M670 821 L928 821" stroke="#6542A5" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M928 821 l-13.0 -7.0 l-0.0 14.0 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="800" y="803" font-family="Arial, sans-serif" font-size="19" fill="#6542A5" font-weight="700" text-anchor="middle">Build report</text>
+<path d="M1225 897 L1225 963" stroke="#215DAA" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1225 963 l6.999999999999999 -13.0 l-14.0 8.572527594031472e-16 Z" stroke="#215DAA" stroke-width="1" fill="#215DAA" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="50" y="965" width="1500" height="85" rx="15" fill="#132B43" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="80" y="1016" font-family="Arial, sans-serif" font-size="20" fill="#8DE4D4" font-weight="700" text-anchor="start">FASTAPI</text>
+<text x="220" y="1017" font-family="Arial, sans-serif" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="start">Save the incident and trace to PostgreSQL, then return the result to the dashboard.</text>
+</svg>

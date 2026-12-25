@@ -1,0 +1,10 @@
+services:
+  resolve:
+    image: resolveai-semantic
+    build:
+      args:
+        INSTALL_RETRIEVAL: "1"
+    environment:
+      HF_HOME: /model-cache
+    volumes:
+      - ./.model-cache:/model-cache:ro

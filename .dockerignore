@@ -1,0 +1,9 @@
+.venv
+.git
+.env
+frontend
+.model-cache
+**/__pycache__
+.pytest_cache
+core
+core.*

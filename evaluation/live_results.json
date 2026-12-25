@@ -1,0 +1,62 @@
+{
+  "source": "docker-live",
+  "provider": "mock",
+  "passed": true,
+  "runs": [
+    {
+      "fault": "database",
+      "expected": "database_connectivity",
+      "actual": "database_connectivity",
+      "signals": [
+        "db_failure",
+        "error_rate",
+        "gateway_failure"
+      ],
+      "traffic_statuses": {
+        "200": 40,
+        "503": 119
+      },
+      "tool_calls": 4,
+      "incident_id": "f34688b2b8da4091933b401baf6f9ce4",
+      "investigation_seconds": 0.01,
+      "recovered": true,
+      "recovery_signals": [],
+      "total_seconds": 25.64
+    },
+    {
+      "fault": "cpu",
+      "expected": "cpu_saturation",
+      "actual": "cpu_saturation",
+      "signals": [
+        "cpu_pct"
+      ],
+      "traffic_statuses": {
+        "200": 147
+      },
+      "tool_calls": 4,
+      "incident_id": "e49316cdc2704875b478f512b9147915",
+      "investigation_seconds": 0.006,
+      "recovered": true,
+      "recovery_signals": [],
+      "total_seconds": 25.13
+    },
+    {
+      "fault": "errors",
+      "expected": "application_failure",
+      "actual": "application_failure",
+      "signals": [
+        "error_rate",
+        "gateway_failure"
+      ],
+      "traffic_statuses": {
+        "500": 162
+      },
+      "tool_calls": 4,
+      "incident_id": "213db522896c47f8bbf03be50f902876",
+      "investigation_seconds": 0.008,
+      "recovered": true,
+      "recovery_signals": [],
+      "total_seconds": 25.26
+    }
+  ]
+}

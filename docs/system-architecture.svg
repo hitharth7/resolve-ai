@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc"><title id="title">System architecture</title><desc id="desc">The load generator calls Nginx, the demo API and its database. A collector probes Nginx and the demo API, then writes to a separate store. The dashboard requests investigations from ResolveAI, which reads telemetry and saves reports.</desc>
+<rect x="0" y="0" width="1600" height="1080" rx="0" fill="#F6F9FC" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1600" height="94" rx="0" fill="#132B43" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="48" y="60" font-family="Arial, sans-serif" font-size="34" fill="#8DE4D4" font-weight="700" text-anchor="start">ResolveAI</text>
+<text x="240" y="60" font-family="Arial, sans-serif" font-size="34" fill="#FFFFFF" font-weight="700" text-anchor="start">System architecture</text>
+<text x="1550" y="56" font-family="Arial, sans-serif" font-size="18" fill="#BED1E4" font-weight="700" text-anchor="end">ARCHITECTURE    /    01</text>
+<text x="50" y="144" font-family="Arial, sans-serif" font-size="18" fill="#536B82" font-weight="700" text-anchor="start">LOCAL DEPLOYMENT</text>
+<text x="50" y="180" font-family="Arial, sans-serif" font-size="26" fill="#132B43" font-weight="700" text-anchor="start">Six Docker Compose services and a host dashboard</text>
+<rect x="836" y="116" width="714" height="65" rx="15" fill="#FFF3E9" stroke="#E3A982" stroke-width="2" stroke-dasharray="none"/>
+<text x="857" y="156" font-family="Arial, sans-serif" font-size="18" fill="#A54814" font-weight="700" text-anchor="start">CHAOS LAB</text>
+<text x="986" y="156" font-family="Arial, sans-serif" font-size="20" fill="#132B43" font-weight="700" text-anchor="start">CLI controls both targets · UI controls demo only</text>
+<path d="M884 181 L884 237" stroke="#A54814" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M884 237 l6.999999999999999 -13.0 l-14.0 8.572527594031472e-16 Z" stroke="#A54814" stroke-width="1" fill="#A54814" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="902" y="216" font-family="Arial, sans-serif" font-size="19" fill="#A54814" font-weight="700" text-anchor="start">/_lab  ·  port 8001</text>
+<path d="M1275 181 L1275 237" stroke="#A54814" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M1275 237 l6.999999999999999 -13.0 l-14.0 8.572527594031472e-16 Z" stroke="#A54814" stroke-width="1" fill="#A54814" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1293" y="216" font-family="Arial, sans-serif" font-size="19" fill="#A54814" font-weight="700" text-anchor="start">Stop / start db</text>
+<rect x="50" y="238" width="321" height="154" rx="15" fill="#FFFFFF" stroke="#536B82" stroke-width="2" stroke-dasharray="none"/>
+<rect x="71" y="259" width="10" height="10" rx="2" fill="#536B82" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="92" y="271" font-family="Arial, sans-serif" font-size="18" fill="#536B82" font-weight="700" text-anchor="start">HOST  /  scripts/load.py</text>
+<text x="70" y="310" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Load generator</text>
+<text x="70" y="343" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">GET /users and /orders</text>
+<text x="70" y="370" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">via localhost:8080</text>
+<rect x="443" y="238" width="321" height="154" rx="15" fill="#FFFFFF" stroke="#215DAA" stroke-width="2" stroke-dasharray="none"/>
+<rect x="464" y="259" width="10" height="10" rx="2" fill="#215DAA" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="485" y="271" font-family="Arial, sans-serif" font-size="18" fill="#215DAA" font-weight="700" text-anchor="start">gateway  /  NGINX</text>
+<text x="463" y="310" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Reverse proxy</text>
+<text x="463" y="343" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Adds a request ID</text>
+<text x="463" y="370" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Forwards to demo:8000</text>
+<rect x="836" y="238" width="321" height="154" rx="15" fill="#FFFFFF" stroke="#215DAA" stroke-width="2" stroke-dasharray="none"/>
+<rect x="857" y="259" width="10" height="10" rx="2" fill="#215DAA" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="878" y="271" font-family="Arial, sans-serif" font-size="18" fill="#215DAA" font-weight="700" text-anchor="start">demo  /  FASTAPI</text>
+<text x="856" y="310" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Demo API</text>
+<text x="856" y="343" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Serves users and orders</text>
+<text x="856" y="370" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Records request events</text>
+<rect x="1229" y="238" width="321" height="154" rx="15" fill="#FFFFFF" stroke="#215DAA" stroke-width="2" stroke-dasharray="none"/>
+<rect x="1250" y="259" width="10" height="10" rx="2" fill="#215DAA" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1271" y="271" font-family="Arial, sans-serif" font-size="18" fill="#215DAA" font-weight="700" text-anchor="start">db  /  POSTGRESQL</text>
+<text x="1249" y="310" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Application DB</text>
+<text x="1249" y="343" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Users and orders</text>
+<text x="1249" y="370" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Target of outage tests</text>
+<path d="M371 315 L441 315" stroke="#215DAA" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M441 315 l-13.0 -7.0 l-0.0 14.0 Z" stroke="#215DAA" stroke-width="1" fill="#215DAA" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M764 315 L834 315" stroke="#215DAA" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M834 315 l-13.0 -7.0 l-0.0 14.0 Z" stroke="#215DAA" stroke-width="1" fill="#215DAA" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1157 315 L1227 315" stroke="#215DAA" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1227 315 l-13.0 -7.0 l-0.0 14.0 Z" stroke="#215DAA" stroke-width="1" fill="#215DAA" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1193" y="297" font-family="Arial, sans-serif" font-size="17" fill="#215DAA" font-weight="700" text-anchor="middle">SQL</text>
+<path d="M493 476 L493 394" stroke="#007567" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M493 394 l-7.000000000000001 13.0 l14.0 8.572527594031472e-16 Z" stroke="#007567" stroke-width="1" fill="#007567" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="512" y="442" font-family="Arial, sans-serif" font-size="20" fill="#007567" font-weight="700" text-anchor="start">GET /orders</text>
+<path d="M890 476 L890 394" stroke="#007567" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M890 394 l-7.000000000000001 13.0 l14.0 8.572527594031472e-16 Z" stroke="#007567" stroke-width="1" fill="#007567" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="909" y="442" font-family="Arial, sans-serif" font-size="20" fill="#007567" font-weight="700" text-anchor="start">GET /_telemetry</text>
+<text x="50" y="516" font-family="Arial, sans-serif" font-size="18" fill="#007567" font-weight="700" text-anchor="start">CONTINUOUS COLLECTION</text>
+<text x="50" y="557" font-family="Arial, sans-serif" font-size="23" fill="#132B43" font-weight="700" text-anchor="start">The collector initiates</text>
+<text x="50" y="586" font-family="Arial, sans-serif" font-size="23" fill="#132B43" font-weight="700" text-anchor="start">both HTTP checks.</text>
+<text x="50" y="620" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">The demo API probes its DB.</text>
+<rect x="443" y="476" width="714" height="160" rx="15" fill="#EDFAF6" stroke="#007567" stroke-width="2" stroke-dasharray="none"/>
+<rect x="464" y="497" width="10" height="10" rx="2" fill="#007567" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="485" y="509" font-family="Arial, sans-serif" font-size="18" fill="#007567" font-weight="700" text-anchor="start">collector  /  PYTHON</text>
+<text x="463" y="548" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Telemetry collector</text>
+<text x="463" y="581" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Polls both endpoints roughly every 2 seconds.</text>
+<text x="463" y="608" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Combines gateway timing, CPU, memory, DB health and logs.</text>
+<rect x="1229" y="476" width="321" height="160" rx="15" fill="#EDFAF6" stroke="#007567" stroke-width="2" stroke-dasharray="none"/>
+<rect x="1250" y="497" width="10" height="10" rx="2" fill="#007567" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1271" y="509" font-family="Arial, sans-serif" font-size="18" fill="#007567" font-weight="700" text-anchor="start">store  /  POSTGRESQL</text>
+<text x="1249" y="548" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Telemetry DB</text>
+<text x="1249" y="581" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Samples, events and</text>
+<text x="1249" y="608" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">saved incident reports</text>
+<path d="M1157 558 L1227 558" stroke="#007567" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1227 558 l-13.0 -7.0 l-0.0 14.0 Z" stroke="#007567" stroke-width="1" fill="#007567" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1193" y="540" font-family="Arial, sans-serif" font-size="17" fill="#007567" font-weight="700" text-anchor="middle">Write</text>
+<path d="M1390 638 L1390 792 L1159 792" stroke="#6542A5" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1159 792 l13.0 6.999999999999998 l-1.7145055188062944e-15 -14.0 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1390 638 l-7.000000000000001 13.0 l14.0 8.572527594031472e-16 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1371" y="679" font-family="Arial, sans-serif" font-size="20" fill="#6542A5" font-weight="700" text-anchor="end">Read telemetry</text>
+<text x="1371" y="711" font-family="Arial, sans-serif" font-size="20" fill="#6542A5" font-weight="700" text-anchor="end">Save reports</text>
+<text x="50" y="691" font-family="Arial, sans-serif" font-size="18" fill="#6542A5" font-weight="700" text-anchor="start">ON-DEMAND INVESTIGATION</text>
+<rect x="50" y="715" width="321" height="166" rx="15" fill="#FFFFFF" stroke="#536B82" stroke-width="2" stroke-dasharray="none"/>
+<rect x="71" y="736" width="10" height="10" rx="2" fill="#536B82" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="92" y="748" font-family="Arial, sans-serif" font-size="18" fill="#536B82" font-weight="700" text-anchor="start">HOST  /  REACT + VITE</text>
+<text x="70" y="787" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Operator dashboard</text>
+<text x="70" y="820" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Polls metrics every 5 s</text>
+<text x="70" y="847" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Starts an investigation</text>
+<rect x="443" y="715" width="714" height="166" rx="15" fill="#F3F0FC" stroke="#6542A5" stroke-width="2" stroke-dasharray="none"/>
+<rect x="464" y="736" width="10" height="10" rx="2" fill="#6542A5" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="485" y="748" font-family="Arial, sans-serif" font-size="18" fill="#6542A5" font-weight="700" text-anchor="start">resolve  /  FASTAPI  /  PORT 8090</text>
+<text x="463" y="787" font-family="Arial, sans-serif" font-size="27" fill="#132B43" font-weight="700" text-anchor="start">Investigation API + LangGraph agent</text>
+<text x="463" y="820" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Computes threshold alerts and runs read-only diagnostics.</text>
+<text x="463" y="847" font-family="Arial, sans-serif" font-size="20" fill="#405872" font-weight="400" text-anchor="start">Returns a report and recommendations for human review.</text>
+<path d="M373 799 L441 799" stroke="#6542A5" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M441 799 l-13.0 -7.0 l-0.0 14.0 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M373 799 l13.0 6.999999999999998 l-1.7145055188062944e-15 -14.0 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="407" y="780" font-family="Arial, sans-serif" font-size="18" fill="#6542A5" font-weight="700" text-anchor="middle">/api</text>
+<path d="M601 883 L601 940" stroke="#6542A5" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M601 940 l6.999999999999999 -13.0 l-14.0 8.572527594031472e-16 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M601 883 l-7.000000000000001 13.0 l14.0 8.572527594031472e-16 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M986 883 L986 940" stroke="#6542A5" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M986 940 l6.999999999999999 -13.0 l-14.0 8.572527594031472e-16 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M986 883 l-7.000000000000001 13.0 l14.0 8.572527594031472e-16 Z" stroke="#6542A5" stroke-width="1" fill="#6542A5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="50" y="941" width="713" height="105" rx="14" fill="#FFFFFF" stroke="#A596C7" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="836" y="941" width="714" height="105" rx="14" fill="#FFFFFF" stroke="#A596C7" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="72" y="981" font-family="Arial, sans-serif" font-size="23" fill="#6542A5" font-weight="700" text-anchor="start">Decision provider</text>
+<text x="72" y="1018" font-family="Arial, sans-serif" font-size="21" fill="#405872" font-weight="400" text-anchor="start">Local mock rules or a remote Gemini API call</text>
+<text x="858" y="981" font-family="Arial, sans-serif" font-size="23" fill="#6542A5" font-weight="700" text-anchor="start">Optional knowledge retrieval</text>
+<text x="858" y="1018" font-family="Arial, sans-serif" font-size="21" fill="#405872" font-weight="400" text-anchor="start">MiniLM + FAISS search over runbooks and incident notes</text>
+<text x="1229" y="845" font-family="Arial, sans-serif" font-size="20" fill="#132B43" font-weight="700" text-anchor="start">The operator decides</text>
+<text x="1229" y="872" font-family="Arial, sans-serif" font-size="20" fill="#132B43" font-weight="700" text-anchor="start">whether to act.</text>
+</svg>
